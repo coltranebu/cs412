@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     "rest_framework", # NEW, MODULE 9
     "dadjokes", # NEW, ASSIGN 9
     "rest_framework.authtoken", # NEW, ASSIGN 10
+    "project", # NEW, FINAL PROJECT
 ]
 
 MIDDLEWARE = [

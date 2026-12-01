@@ -1,0 +1,29 @@
+/*
+style.css
+Coltrane Margosian. coltrane@bu.edu. 2026-12-01
+This is the stylesheet for the project website.
+All stylization is present in this document.
+*/
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8d27b;
+    background-image: url("img/background.png");
+    background-size: 64px;
+    image-rendering: pixelated;
+}
+
+h1 {
+    text-align: center;
+}
+
+#logo-img {
+    display: block;
+    margin: auto;
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
