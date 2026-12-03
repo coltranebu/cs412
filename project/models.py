@@ -1,88 +1,82 @@
 # project/models.py
-# Coltrane Margosian. coltrane@bu.edu. 2026-11-26
-# This file defines each model used in Tradewinds.
+# Coltrane Margosian. coltrane@bu.edu. 2026-12-02
+# This file defines each model used in WikaWika.
 
 from django.db import models
 
 # Create your models here.
 
-class Game(models.Model):
-    """Define a Game class which tracks the general informaton regarding one
-    game session."""
-    game_id = models.CharField(max_length=8)
+class Person(models.Model):
+    """Define a Person class which describes a musician."""
+    name = models.TextField(blank=False)
+    place_of_origin = models.TextField(blank=True)
+    birth_year = models.TextField(blank=True)
+    death_year = models.TextField(blank=True)
+    bio = models.TextField(blank=True)
+    image = models.ImageField(blank=True)
+
+    def __str__(self):
+        """Return a string representation of a Person."""
+        return f'{self.name}'
+
+class Band(models.Model):
+    """Define a Band class which describes a musical group."""
+    name = models.TextField(blank=False)
+    place_of_origin = models.TextField(blank=True)
+    bio = models.TextField(blank=True)
+    image = models.ImageField(blank=True)
+
+    def __str__(self):
+        """Return a string representation of a Band."""
+        return f'{self.name}'
+
+class Membership(models.Model):
+    """Define a Membership class which ties a Person to a Band."""
+    person = models.ForeignKey(Person, on_delete=models.CASCADE)
+    band = models.ForeignKey(Band, on_delete=models.CASCADE)
+
+    def __str__(self):
+        """Return a string representation of a Membership."""
+        return f'{self.person} is in {self.band}'
+
+class Album(models.Model):
+    """Define an Album class which describes an album, EP, single, etc."""
+    name = models.TextField(blank=False)
+    release = models.TextField(blank=True)
+    album_type = models.TextField(blank=True)
+    bio = models.TextField(blank=True)
+    genre = models.TextField(blank=True)
+    cover = models.ImageField(blank=True)
+    band = models.ForeignKey(Band, on_delete=models.CASCADE)
+    solo_artist = models.ForeignKey(Person, on_delete=models.CASCADE)
+
+    def __str__(self):
+        """Return a string representation of an Album."""
+        return f'{self.name}'
+
+class Song(models.Model):
+    """Define a Song class which describes an album track."""
+    name = models.TextField(blank=True)
+    duration = models.TextField(blank=True)
+    track_number = models.IntegerField(blank=True)
+    album = models.ForeignKey(Album, on_delete=models.CASCADE)
+
+    def __str__(self):
+        """Return a string representation of a Song."""
+        return f'{self.name}'
+
+class Log(models.Model):
+    """Define a Log class which describes a change to the database."""
+    person = models.ForeignKey(Person, on_delete=models.CASCADE, null=True)
+    band = models.ForeignKey(Band, on_delete=models.CASCADE, null=True)
+    album = models.ForeignKey(Album, on_delete=models.CASCADE, null=True)
+    song = models.ForeignKey(Song, on_delete=models.CASCADE, null=True)
+    log_type = models.TextField(blank=True)
+    name = models.TextField(blank=True)
+    editor = models.TextField(blank=True)
+    summary = models.TextField(blank=True)
     timestamp = models.DateTimeField(auto_now_add=True)
-    month = models.IntegerField()
-    year = models.IntegerField()
-    current_city = models.IntegerField()
-    bounty_dest1 = models.IntegerField()
-    bounty_dest2 = models.IntegerField()
-    bounty_name: TextField()
 
     def __str__(self):
-        """Return a string displaying a Game session's summary"""
-        return f'Game {self.game_id} at {self.timestamp}'
-
-class Player(models.Model):
-    """Define a Player class which tracks the information regarding one
-    Player."""
-    game = models.ForeignKey(Game, on_delete=models.CASCADE)
-    character = models.CharField(max_length=15)
-    cash = models.PositiveBigIntegerField()
-    bank = models.PositiveBigIntegerField()
-    debt = models.PositiveBigIntegerField()
-    gm = models.IntegerField()
-    arms = models.IntegerField()
-    st = models.IntegerField()
-    dd = models.IntegerField()
-    gossamer_level = models.IntegerField()
-    bounties_owed = models.IntegerField()
-
-    def __str__(self):
-        """Return a string displaying a Player's summary"""
-        return f'{self.character}. Cash: {self.cash} Bank: {self.bank} Debt: {self.debt} Game: {self.game}'
-
-class City(models.Model):
-    """Define a City class which tracks the information regarding one
-    of five ports per game."""
-    game = models.ForeignKey(Game, on_delete=models.CASCADE)
-    city = models.CharField(max_length=10)
-    gm = models.IntegerField()
-    arms = models.IntegerField()
-    st = models.IntegerField()
-    dd = models.IntegerField()
-    warehouse_owned = models.BooleanField()
-    warehouse_price = models.IntegerField()
-    guards_contract = models.IntegerField()
-    guards_price = models.IntegerField()
-    cheap_month = models.IntegerField()
-    cheap_good = models.IntegerField()
-    expensive_month = models.IntegerField()
-    expensive_good = models.IntegerField()
-
-    def __str__(self):
-        """Return a string displaying a City's summary"""
-        return f'{self.city} of Game {self.game}'
-
-class Ship(models.Model):
-    """Define a Ship class which tracks the information regarding one ship,
-    owned either by the player or by enemy pirates."""
-    game = models.ForeignKey(Game, on_delete=models.CASCADE)
-    enemy = models.BooleanField()
-    ship_type = models.CharField()
-    max_hp = models.IntegerField()
-    hp = models.IntegerField()
-    max_cargo = models.IntegerField()
-    cannons = models.IntegerField()
-    sunken = models.BooleanField()
-    targeted = models.BooleanField()
-
-    def __str__(self):
-        """Return a string displaying a Ships's summary"""
-        return f'{self.ship_type} with {self.cannons} cannons of Game {self.game}'
-
-class Ranking(models.Model):
-    """Define a Ranking class describing one position on the leaderboard."""
-    player = models.TextField(blank=True)
-    score = models.IntegerField()
-    months = models.IntegerField()
-    timestamp = models.DateTimeField(auto_now_add=True)
+        """Return a string representation of a Song."""
+        return f'{self.editor} edited {self.log_type} "{self.name}" at {self.timestamp}: "{self.summary}"'

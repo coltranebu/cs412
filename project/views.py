@@ -1,6 +1,6 @@
 # project/views.py
-# Coltrane Margosian. coltrane@bu.edu. 2026-11-26
-# This file defines each view used in Tradewinds.
+# Coltrane Margosian. coltrane@bu.edu. 2026-12-02
+# This file defines each view used in WikaWika
 
 from django.shortcuts import render
 from django.views.generic import ListView, DetailView, CreateView, UpdateView,\
@@ -9,10 +9,8 @@ from .models import *
 
 # Create your views here.
 
-class MainMenuView(TemplateView):
-    """Define a view which displays the main menu."""
-    template_name = "project/mainmenu.html"
-
-class DemoView(TemplateView):
-    """Define a view which displays a model demonstration."""
-    template_name = "project/demo.html"
+class AlbumListView(ListView):
+    """Define a view which displays all albums in a grid."""
+    model = Album
+    template_name = "project/album_list.html"
+    context_object_name = "albums"

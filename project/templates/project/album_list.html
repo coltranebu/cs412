@@ -1,0 +1,27 @@
+<!--
+project/templates/project/album_list.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-02
+This is the "Album List" page, which displays every album in the
+database in a grid.
+-->
+{% extends 'project/base.html' %}
+
+{% block content %}
+
+<main>
+    <div class="grid-container">
+        <!-- For loop iterating through every album and displaying it -->
+        {% for album in albums %}
+            <div class="grid-item">
+                <!-- Display name -->
+                <span>{{album.name}}</span>
+
+                <!-- Display image in the form of a link to album -->
+                <!-- <a href="{% url 'album' album.pk %}">
+                    <img src="{{album.image}}"></a> -->
+            </div>
+        {% endfor %}
+    </div>
+</main>
+    
+{% endblock %}
