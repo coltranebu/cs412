@@ -1,0 +1,35 @@
+<!--
+project/templates/project/band_list.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-03
+This is the "Band List" page, which displays every band in the
+database in a grid.
+-->
+{% extends 'project/base.html' %}
+{% load static %}
+{% block content %}
+
+<main>
+    <h1>Bands</h1>
+
+    <div class="grid-container">
+        <!-- For loop iterating through every album and displaying it -->
+        {% for band in bands %}
+            <div class="grid-item">
+                <!-- Display name -->
+                {% if band.name %}
+                    <a href="">{{band.name}}</a>
+                {% endif %}
+                
+                <!-- Display image in the form of a link to album -->
+                {% if band.image %}
+                    <a href=""><img src="{{band.image.url}}"></a>
+                {% else %}
+                    <a href=""><img src="{% static 'project/img/missing.png' %}"></a>
+                {% endif %}
+                
+            </div>
+        {% endfor %}
+    </div>
+</main>
+    
+{% endblock %}

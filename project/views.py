@@ -14,3 +14,15 @@ class AlbumListView(ListView):
     model = Album
     template_name = "project/album_list.html"
     context_object_name = "albums"
+
+class BandListView(ListView):
+    """Define a view which displays all bands in a grid."""
+    model = Band
+    template_name = "project/band_list.html"
+    context_object_name = "bands"
+
+class PersonListView(ListView):
+    """Define a view which displays all people in a grid."""
+    model = Person
+    template_name = "project/person_list.html"
+    context_object_name = "people"

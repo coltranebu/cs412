@@ -1,0 +1,114 @@
+/*
+style.css
+Coltrane Margosian. coltrane@bu.edu. 2026-12-03
+This is the stylesheet for the WikaWika website.
+All stylization is present in this document.
+*/
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+header {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    background-color: #111111;
+    background-image: linear-gradient(to bottom, #111111, #111111, #111111, #222222, #444444);
+    color: white;
+    padding: 6px 12px;
+}
+
+#header-container {
+    margin: 0 5vw;
+}
+
+header a:link {
+  color: white;
+  text-decoration-line: none;
+}
+
+header a:visited {
+  color: white;
+}
+
+header a:hover {
+  color: #bbbbbb;
+  text-decoration-line: underline;
+  cursor: pointer;
+}
+
+header a:active {
+  color: #cccccc;
+}
+
+body {
+    background-image: linear-gradient(to bottom, #ffffff, #eeeeee);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+main {
+    margin: 12px 5vw;
+}
+
+h1 {
+    font-family: Arial, sans-serif;
+    display: block;
+    margin: auto;
+    text-align: center;
+}
+
+#logo {
+    display: inline;
+    text-align: left;
+}
+
+a:link {
+  color: #222222;
+  text-decoration-line: none;
+}
+
+a:visited {
+  color: #222222;
+}
+
+a:hover {
+  color: #666666;
+  text-decoration-line: underline;
+  cursor: pointer;
+}
+
+a:active {
+  color: black;
+}
+
+.grid-container {
+    margin: auto;
+    width: min(1200px, 100%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0 2%;
+}
+
+.grid-item {
+    margin: 6% 2%;
+    align-self: end;
+}
+
+.grid-item img {
+    width: 100%;
+    border: black 1px solid;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.grid-item {
+    display: block;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    font-size: min(1.5em, 5vw);
+}
+
+
+

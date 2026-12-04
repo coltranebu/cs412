@@ -1,0 +1,35 @@
+<!--
+project/templates/project/person_list.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-03
+This is the "Person List" page, which displays every person in the
+database in a grid.
+-->
+{% extends 'project/base.html' %}
+{% load static %}
+{% block content %}
+
+<main>
+    <h1>People</h1>
+
+    <div class="grid-container">
+        <!-- For loop iterating through every album and displaying it -->
+        {% for person in people %}
+            <div class="grid-item">
+                <!-- Display name -->
+                {% if person.name %}
+                    <a href="">{{person.name}}</a>
+                {% endif %}
+                
+                <!-- Display image in the form of a link to album -->
+                {% if person.image %}
+                    <a href=""><img src="{{person.image.url}}"></a>
+                {% else %}
+                    <a href=""><img src="{% static 'project/img/missing.png' %}"></a>
+                {% endif %}
+                
+            </div>
+        {% endfor %}
+    </div>
+</main>
+    
+{% endblock %}

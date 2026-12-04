@@ -18,6 +18,20 @@ class Person(models.Model):
     def __str__(self):
         """Return a string representation of a Person."""
         return f'{self.name}'
+    
+    def get_bands(self):
+        """Return all Bands the Person is a part of."""
+        return Band.objects.filter(id__in=(Membership.objects.filter(person=self).values('band')))
+
+    def get_solo_albums(self):
+        """Return all solo Albums the Person has made."""
+        return Album.objects.filter(solo_artist=self)
+
+    def get_all_albums(self):
+        """Return all Albums the Person has contributed to."""
+        solo_albums = Album.objects.filter(solo_artist=self)
+        band_albums = Album.objects.filter(band__in=self.get_bands())
+        return solo_albums | band_albums
 
 class Band(models.Model):
     """Define a Band class which describes a musical group."""
@@ -29,6 +43,14 @@ class Band(models.Model):
     def __str__(self):
         """Return a string representation of a Band."""
         return f'{self.name}'
+
+    def get_albums(self):
+        """Return all Albums by the Band."""
+        return Album.objects.filter(band=self)
+
+    def get_members(self):
+        """Return all Persons in the Band."""
+        return Person.objects.filter(id__in=(Membership.objects.filter(band=self).values('person')))
 
 class Membership(models.Model):
     """Define a Membership class which ties a Person to a Band."""
@@ -45,14 +67,19 @@ class Album(models.Model):
     release = models.TextField(blank=True)
     album_type = models.TextField(blank=True)
     bio = models.TextField(blank=True)
+    year = models.TextField(blank=True)
     genre = models.TextField(blank=True)
     cover = models.ImageField(blank=True)
-    band = models.ForeignKey(Band, on_delete=models.CASCADE)
-    solo_artist = models.ForeignKey(Person, on_delete=models.CASCADE)
+    band = models.ForeignKey(Band, on_delete=models.CASCADE, null=True, blank=True)
+    solo_artist = models.ForeignKey(Person, on_delete=models.CASCADE, null=True, blank=True)
 
     def __str__(self):
         """Return a string representation of an Album."""
         return f'{self.name}'
+    
+    def get_songs(self):
+        """Return all songs in the Album."""
+        return Song.objects.filter(album=self).order_by('track_number')
 
 class Song(models.Model):
     """Define a Song class which describes an album track."""
@@ -67,10 +94,10 @@ class Song(models.Model):
 
 class Log(models.Model):
     """Define a Log class which describes a change to the database."""
-    person = models.ForeignKey(Person, on_delete=models.CASCADE, null=True)
-    band = models.ForeignKey(Band, on_delete=models.CASCADE, null=True)
-    album = models.ForeignKey(Album, on_delete=models.CASCADE, null=True)
-    song = models.ForeignKey(Song, on_delete=models.CASCADE, null=True)
+    person = models.ForeignKey(Person, on_delete=models.SET_NULL, null=True, blank=True)
+    band = models.ForeignKey(Band, on_delete=models.SET_NULL, null=True, blank=True)
+    album = models.ForeignKey(Album, on_delete=models.SET_NULL, null=True, blank=True)
+    song = models.ForeignKey(Song, on_delete=models.SET_NULL, null=True, blank=True)
     log_type = models.TextField(blank=True)
     name = models.TextField(blank=True)
     editor = models.TextField(blank=True)

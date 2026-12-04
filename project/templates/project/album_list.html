@@ -5,20 +5,32 @@ This is the "Album List" page, which displays every album in the
 database in a grid.
 -->
 {% extends 'project/base.html' %}
-
+{% load static %}
 {% block content %}
 
 <main>
+    <h1>Albums</h1>
+
     <div class="grid-container">
         <!-- For loop iterating through every album and displaying it -->
         {% for album in albums %}
             <div class="grid-item">
                 <!-- Display name -->
-                <span>{{album.name}}</span>
-
+                {% if album.band.name %}
+                    <a href="">{{album.band.name}}</a> - <a href="">{{album.name}}</a>
+                {% elif album.solo_artist.name %}
+                    <a href="">{{album.solo_artist.name}}</a> - <a href="">{{album.name}}</a>
+                {% else %}
+                    <a href="">{{album.name}}</a>
+                {% endif %}
+                
                 <!-- Display image in the form of a link to album -->
-                <!-- <a href="{% url 'album' album.pk %}">
-                    <img src="{{album.image}}"></a> -->
+                {% if album.cover %}
+                    <a href=""><img src="{{album.cover.url}}"></a>
+                {% else %}
+                    <a href=""><img src="{% static 'project/img/missing.png' %}"></a>
+                {% endif %}
+                
             </div>
         {% endfor %}
     </div>

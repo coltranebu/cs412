@@ -13,7 +13,14 @@ and stylesheet.
     </head>
     <body>
         <header>
-            <h1>WikaWika</h1>
+            <div id="header-container">
+                <h1 id="logo"><b>WikaWika</b></h1>
+                <span>&nbsp;&nbsp;</span><a href="{% url 'album_list' %}">Albums</a>
+                <span>&nbsp;&nbsp;</span><a href="{% url 'band_list' %}">Bands</a>
+                <span>&nbsp;&nbsp;</span><a href="{% url 'person_list' %}">People</a>
+                <span>&nbsp;&nbsp;</span><a>Logs</a>
+                <span>&nbsp;&nbsp;</span><a>Statistics</a>
+            </div>
         </header>
 
         {% block content %}
