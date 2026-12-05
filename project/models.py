@@ -25,13 +25,18 @@ class Person(models.Model):
 
     def get_solo_albums(self):
         """Return all solo Albums the Person has made."""
-        return Album.objects.filter(solo_artist=self)
+        return Album.objects.filter(solo_artist=self).order_by('year')
+
+    def get_band_albums(self):
+        """Return all Albums the Person contributed to in a Band."""
+        return Album.objects.filter(band__in=self.get_bands()).order_by('year')
 
     def get_all_albums(self):
         """Return all Albums the Person has contributed to."""
         solo_albums = Album.objects.filter(solo_artist=self)
         band_albums = Album.objects.filter(band__in=self.get_bands())
-        return solo_albums | band_albums
+        all_albums = solo_albums | band_albums
+        return all_albums.order_by('year')
 
 class Band(models.Model):
     """Define a Band class which describes a musical group."""
@@ -46,7 +51,7 @@ class Band(models.Model):
 
     def get_albums(self):
         """Return all Albums by the Band."""
-        return Album.objects.filter(band=self)
+        return Album.objects.filter(band=self).order_by('year')
 
     def get_members(self):
         """Return all Persons in the Band."""
@@ -81,11 +86,48 @@ class Album(models.Model):
         """Return all songs in the Album."""
         return Song.objects.filter(album=self).order_by('track_number')
 
+    def get_artist_name(self):
+        """Return the name of the Album's band or solo artist."""
+        if self.band:
+            return self.band
+        elif self.solo_artist:
+            return self.solo_artist
+        else:
+            return "No name"
+
+    def get_contributors(self):
+        """Return the names of the solo artist or every band member."""
+        if self.solo_artist:
+            return self.solo_artist
+        elif self.band and not self.band.get_members:
+            return self.band
+        elif self.band:
+            return self.band.get_members
+        else:
+            return "None"
+
+    def get_recommended_albums(self):
+        """Return four random Albums by people who contributed to the
+        Album and the bands they are part of."""
+        if self.solo_artist:
+            album_list = Album.objects.none()
+            album_list |= Album.objects.filter(solo_artist=self.solo_artist)
+            album_list |= Album.objects.filter(band__in=self.solo_artist.get_bands())
+            return album_list.exclude(pk=self.pk).order_by('?')[:4]
+        elif self.band and not self.band.get_members:
+            return Album.objects.filter(band=self.band).exclude(pk=self.pk).order_by('?')[:4]
+        elif self.band:
+            album_list = Album.objects.none()
+            album_list |= Album.objects.filter(band=self.band)
+            album_list |= Album.objects.filter(solo_artist__in=self.band.get_members())
+            album_list |= Album.objects.filter(band__in=Membership.objects.filter(person__in=self.band.get_members()).values('band'))
+            return album_list.exclude(pk=self.pk).order_by('?')[:4]        
+
 class Song(models.Model):
     """Define a Song class which describes an album track."""
-    name = models.TextField(blank=True)
-    duration = models.TextField(blank=True)
-    track_number = models.IntegerField(blank=True)
+    name = models.TextField(blank=False, null=False)
+    duration = models.TextField(blank=True, null=True)
+    track_number = models.IntegerField(blank=False, null=False)
     album = models.ForeignKey(Album, on_delete=models.CASCADE)
 
     def __str__(self):

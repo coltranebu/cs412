@@ -1,0 +1,27 @@
+<!--
+project/templates/project/new_album.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-05
+This page allows the user to create an Album for a solo artist.
+-->
+{% extends 'project/base.html' %}
+
+    {% block content %}
+    
+    <main>
+        <!-- Form to create a Person Album -->
+        <form action="{% url 'new_person_album' person.pk %}" method="POST" 
+        enctype="multipart/form-data">
+            {% csrf_token %}
+            <table>
+                {{form.as_table}}
+            </table>
+            <input type="submit" name="submit" value="Create">
+        </form>
+        
+        <!-- Cancel and return to Person page -->
+        <form action="{% url 'person' person.pk %}" method="GET">
+            <input type="submit" name="submit" value="Cancel">
+        </form>
+    </main>
+        
+    {% endblock %}

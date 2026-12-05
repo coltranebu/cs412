@@ -49,7 +49,8 @@ body {
 }
 
 main {
-    margin: 12px 5vw;
+    width: min(1200px, 100%);
+    margin: 12px auto;
 }
 
 h1 {
@@ -59,9 +60,35 @@ h1 {
     text-align: center;
 }
 
+.center {
+    font-family: Arial, sans-serif;
+    display: block;
+    margin: auto;
+    text-align: center;
+}
+
 #logo {
     display: inline;
     text-align: left;
+}
+
+#logo a:link {
+  color: white;
+  text-decoration-line: none;
+}
+
+#logo a:visited {
+  color: white;
+}
+
+#logo a:hover {
+  color: white;
+  text-decoration-line: none;
+  cursor: pointer;
+}
+
+#logo a:active {
+  color: white;
 }
 
 a:link {
@@ -85,14 +112,14 @@ a:active {
 
 .grid-container {
     margin: auto;
-    width: min(1200px, 100%);
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 0 2%;
 }
 
 .grid-item {
-    margin: 6% 2%;
+    margin: 1% 1% 5% 1%;
     align-self: end;
 }
 
@@ -110,5 +137,84 @@ a:active {
     font-size: min(1.5em, 5vw);
 }
 
+.page-header {
+    display: flex;
+    min-height: 25vh;
+    margin-top: 0;
+}
 
+.page-header-image {
+    aspect-ratio: 1 / 1;
+    margin: 1%;
+    height: 25vh;
+}
 
+.page-header-image img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid black;
+}
+
+.page-header-right {
+    padding: 1%;
+    font-family: Arial, sans-serif;
+    color: black;
+}
+
+.page-header a:link {
+    color: blue;
+    text-decoration-line: none;
+}
+
+.page-header a:visited {
+    color: purple;
+    text-decoration-line: none;
+}
+
+.page-header a:hover {
+    color: #07b;
+    text-decoration-line: underline;
+    cursor: pointer;
+}
+
+.page-header a:active {
+    color: #07b;
+    text-decoration-line: underline;
+}
+
+.tracklist-container {
+    font-family: Arial, sans-serif;
+    margin-left: 1%;
+    margin-right: 1%;
+}
+
+.tracklist {
+    width: 100%;
+    padding: 0;
+    border-spacing: 0;
+}
+
+.tracklist tr {
+    border-bottom: 1px solid red;
+    padding: 0;
+}
+
+.tracklist tr:nth-child(even) {
+    background-color: #eeeeee;
+}
+
+.tracklist td {
+    width: fit-content;
+    padding: 0;
+}
+
+.tracklist-duration {
+    text-align: right;
+}
+
+.body-header {
+    margin-left: 1%;
+    font-family: Arial, sans-serif;
+    display: block;
+}

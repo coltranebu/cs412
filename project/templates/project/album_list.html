@@ -17,18 +17,18 @@ database in a grid.
             <div class="grid-item">
                 <!-- Display name -->
                 {% if album.band.name %}
-                    <a href="">{{album.band.name}}</a> - <a href="">{{album.name}}</a>
+                    <a href="{% url 'band' album.band.pk %}">{{album.band.name}}</a> - <a href="{% url 'album' album.pk %}">{{album.name}}</a>
                 {% elif album.solo_artist.name %}
-                    <a href="">{{album.solo_artist.name}}</a> - <a href="">{{album.name}}</a>
+                    <a href="{% url 'person' album.solo_artist.pk %}">{{album.solo_artist.name}}</a> - <a href="{% url 'album' album.pk %}">{{album.name}}</a>
                 {% else %}
-                    <a href="">{{album.name}}</a>
+                    <a href="{% url 'album' album.pk %}">{{album.name}}</a>
                 {% endif %}
                 
                 <!-- Display image in the form of a link to album -->
                 {% if album.cover %}
-                    <a href=""><img src="{{album.cover.url}}"></a>
+                    <a href="{% url 'album' album.pk %}"><img src="{{album.cover.url}}"></a>
                 {% else %}
-                    <a href=""><img src="{% static 'project/img/missing.png' %}"></a>
+                    <a href="{% url 'album' album.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
                 {% endif %}
                 
             </div>

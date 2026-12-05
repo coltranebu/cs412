@@ -1,0 +1,121 @@
+<!--
+project/templates/project/album.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-04
+This is the "Album" page, which displays the details of one Album.
+-->
+{% extends 'project/base.html' %}
+{% load static %}
+{% block content %}
+
+<main>
+    <div class="page-header">
+    
+        <!-- Picture on left -->
+        <div class="page-header-image">
+            {% if album.cover %}
+                <img src="{{album.cover.url}}">
+            {% else %}
+                <img src="{% static 'project/img/missing.png' %}">
+            {% endif %}
+        </div>
+
+        <!-- Biographical data on right -->
+        <div class="page-header-right">
+            <h2>
+                {% if album.band %}
+                    <a href="{% url 'band' album.band.pk %}">{{album.get_artist_name}}</a> -
+                {% elif album.solo_artist %}
+                    <a href="{% url 'person' album.solo_artist.pk %}">{{album.get_artist_name}}</a> -
+                {% endif %}
+                {{album.name}}
+            </h2>
+            <table>
+                {% if album.release and album.album_type %}
+                    <tr>
+                        <td>Type:</td>
+                        <td>{{album.album_type}} {{album.release}}</td>
+                    </tr>
+                {% elif album.release %}
+                    <tr>
+                        <td>Type:</td>
+                        <td>{{album.release}}</td>
+                    </tr>
+                {% elif album.album_type %}
+                    <tr>
+                        <td>Type:</td>
+                        <td>{{album.album_type}}</td>
+                    </tr>
+                {% endif %}
+                {% if album.year %}
+                    <tr>
+                        <td>Year:</td>
+                        <td>{{album.year}}</td>
+                    </tr>
+                {% endif %}
+                {% if album.genre %}
+                    <tr>
+                        <td>Genre:</td>
+                        <td>{{album.genre}}</td>
+                    </tr>
+                {% endif %}
+            </table>
+            {% if album.bio %}
+                <p>
+                    {{album.bio}}
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <!-- Tracklist -->
+    {% if album.get_songs %}
+        <div class="tracklist-container">
+            <h3>Tracklist</h3>
+            <table class="tracklist">
+                {% for song in album.get_songs %}
+                <tr>
+                    <td>{{song.track_number}}</td>
+                    <td>{{song.name}}</td>
+                    {% if song.duration %}
+                        <td class="tracklist-duration">{{song.duration}}</td>
+                    {% else %}
+                        <td class="tracklist-duration"></td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% endif %}
+
+    <br>
+    {% if album.get_recommended_albums %}
+        <h2 class="body-header">You may also like...</h2>
+        <div class="grid-container">
+            <!-- For loop iterating through every album and displaying it -->
+            {% for rec in album.get_recommended_albums %}
+                <div class="grid-item">
+                    <!-- Display name -->
+                    {% if rec.band.name %}
+                        <a href="{% url 'band' rec.band.pk %}">{{rec.band.name}}</a> - <a href="{% url 'album' rec.pk %}">{{rec.name}}</a>
+                    {% elif rec.solo_artist.name %}
+                        <a href="{% url 'person' rec.solo_artist.pk %}">{{rec.solo_artist.name}}</a> - <a href="{% url 'album' rec.pk %}">{{rec.name}}</a>
+                    {% else %}
+                        <a href="{% url 'album' rec.pk %}">{{rec.name}}</a>
+                    {% endif %}
+                    
+                    <!-- Display image in the form of a link to album -->
+                    {% if rec.cover %}
+                        <a href="{% url 'album' rec.pk %}"><img src="{{rec.cover.url}}"></a>
+                    {% else %}
+                        <a href="{% url 'album' rec.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
+                    {% endif %}
+                    
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+</main>
+    
+{% endblock %}

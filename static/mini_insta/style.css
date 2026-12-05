@@ -84,7 +84,7 @@ main {
 }
 
 .profile-header {
-    display: flex;
+    display: block;
     height: 30vh;
     margin-top: 5vh;
 }

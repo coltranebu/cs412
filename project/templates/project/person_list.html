@@ -10,21 +10,21 @@ database in a grid.
 
 <main>
     <h1>People</h1>
-
+    <h3 class="center"><a href="{% url 'new_person' %}">Contribute new person</a></h3>
     <div class="grid-container">
         <!-- For loop iterating through every album and displaying it -->
         {% for person in people %}
             <div class="grid-item">
                 <!-- Display name -->
                 {% if person.name %}
-                    <a href="">{{person.name}}</a>
+                    <a href="{% url 'person' person.pk %}">{{person.name}}</a>
                 {% endif %}
                 
                 <!-- Display image in the form of a link to album -->
                 {% if person.image %}
-                    <a href=""><img src="{{person.image.url}}"></a>
+                    <a href="{% url 'person' person.pk %}"><img src="{{person.image.url}}"></a>
                 {% else %}
-                    <a href=""><img src="{% static 'project/img/missing.png' %}"></a>
+                    <a href="{% url 'person' person.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
                 {% endif %}
                 
             </div>

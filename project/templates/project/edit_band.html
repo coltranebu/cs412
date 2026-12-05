@@ -1,0 +1,40 @@
+<!--
+project/templates/project/edit_band.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-05
+This page allows the user to update a Band.
+-->
+{% extends 'project/base.html' %}
+
+    {% block content %}
+    
+    <main>
+        <!-- Hyperlink to return to Band -->
+        <a href="{% url 'band' band.pk %}">
+            <p>Back</p>
+        </a>
+        <br>
+        <h1>
+            Edit {{band.name}}
+        </h1>
+
+        <!-- Form to update a post -->
+        <form action="{% url 'edit_band' band.pk %}" method="POST" 
+        enctype="multipart/form-data">
+            {% csrf_token %}
+            <table>
+                {{form.as_table}}
+            </table>
+            <input type="submit" name="submit" value="Edit">
+        </form>
+        
+        <br>
+
+        <!-- Cancel and return to profile -->
+        <form action="{% url 'band' band.pk %}" method="GET">
+            <input type="submit" name="submit" value="Cancel">
+        </form>
+        
+
+    </main>
+        
+    {% endblock %}
