@@ -1,0 +1,32 @@
+<!--
+project/templates/project/delete_membership.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-07
+This page allows the user to delete a Membership.
+-->
+{% extends 'project/base.html' %}
+
+    {% block content %}
+    
+    <main>
+        <!-- Hyperlink to return to Band editing -->
+        <a href="{% url 'edit_band' membership.band.pk %}">
+            <p>Back</p>
+        </a>
+        <br>
+        <h1>Remove {{membership.person.name}} from {{membership.band.name}}?</h1>
+
+        <!-- Delete -->
+        <form method="POST">
+            {% csrf_token %}
+            <input type="submit" value="Remove">
+        </form>
+
+        <!-- Cancel -->
+        <form action="{% url 'edit_band' membership.band.pk %}" method="GET">
+            <input type="submit" value="Cancel">
+        </form>
+        
+
+    </main>
+        
+    {% endblock %}

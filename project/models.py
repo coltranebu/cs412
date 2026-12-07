@@ -38,6 +38,10 @@ class Person(models.Model):
         all_albums = solo_albums | band_albums
         return all_albums.order_by('year')
 
+    def get_memberships(self):
+        """Return all Memberships of the Person."""
+        return Membership.objects.filter(person=self)
+
 class Band(models.Model):
     """Define a Band class which describes a musical group."""
     name = models.TextField(blank=False)
@@ -56,6 +60,10 @@ class Band(models.Model):
     def get_members(self):
         """Return all Persons in the Band."""
         return Person.objects.filter(id__in=(Membership.objects.filter(band=self).values('person')))
+
+    def get_memberships(self):
+        """Return all Memberships of the Band."""
+        return Membership.objects.filter(band=self)
 
 class Membership(models.Model):
     """Define a Membership class which ties a Person to a Band."""

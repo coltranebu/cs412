@@ -23,11 +23,26 @@ This page allows the user to update a Band.
             {% csrf_token %}
             <table>
                 {{form.as_table}}
+
+                {% if band.get_members %}
+                    <tr><td>Members:</td></tr>
+                    {% for membership in band.get_memberships %}
+                    <tr>
+                        <td><a href="{% url 'person' membership.person.pk %}">{{membership.person.name}}</a></td>
+                        <td><a href="{% url 'delete_membership' membership.pk %}">Remove member</a></td>
+                    </tr>
+                    {% endfor %}
+                {% endif %}
+                <tr><td><a href="{% url 'new_band_membership' band.pk %}">Add member</a></td></tr>
+                <tr>
+                    <td>
+                        <a href="{% url 'delete_band' band.pk %}">Delete band</a>
+                    </td>
+                </tr>
             </table>
+            <br>
             <input type="submit" name="submit" value="Edit">
         </form>
-        
-        <br>
 
         <!-- Cancel and return to profile -->
         <form action="{% url 'band' band.pk %}" method="GET">

@@ -19,4 +19,10 @@ urlpatterns = [
     path('person/<int:pk>/edit', UpdatePersonView.as_view(), name="edit_person"),
     path('band/<int:pk>/new_album', NewBandAlbumView.as_view(), name="new_band_album"),
     path('person/<int:pk>/new_album', NewPersonAlbumView.as_view(), name="new_person_album"),
+    path('band/<int:pk>/delete', DeleteBandView.as_view(), name="delete_band"),
+    path('person/<int:pk>/delete', DeletePersonView.as_view(), name="delete_person"),
+    path('band/<int:pk>/add_member', NewBandMembershipView.as_view(), name="new_band_membership"),
+    path('person/<int:pk>/add_band', NewPersonMembershipView.as_view(), name="new_person_membership"),
+    path('membership/<int:pk>/delete', DeleteMembershipView.as_view(), name="delete_membership"),
+    path('search', SearchView.as_view(), name="search"),
 ]

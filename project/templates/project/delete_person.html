@@ -1,0 +1,32 @@
+<!--
+project/templates/project/delete_band.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-05
+This page allows the user to delete a Person.
+-->
+{% extends 'project/base.html' %}
+
+    {% block content %}
+    
+    <main>
+        <!-- Hyperlink to return to Person editing -->
+        <a href="{% url 'edit_person' person.pk %}">
+            <p>Back</p>
+        </a>
+        <br>
+        <h1>Delete {{person.name}}?</h1>
+
+        <!-- Delete -->
+        <form method="POST">
+            {% csrf_token %}
+            <input type="submit" value="Delete">
+        </form>
+
+        <!-- Cancel -->
+        <form action="{% url 'person' person.pk %}" method="GET">
+            <input type="submit" value="Cancel">
+        </form>
+        
+
+    </main>
+        
+    {% endblock %}

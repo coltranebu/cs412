@@ -1,0 +1,32 @@
+<!--
+project/templates/project/search.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-07
+This page displays a form where the user may search Bands, People, and Albums.
+-->
+{% extends 'project/base.html' %}
+
+    {% block content %}
+    
+    <main>
+        
+        <h1>Search</h1>
+        <br>
+
+        <!-- Form to update a profile -->
+        <form action="{% url 'search' %}" method="GET">
+            {% csrf_token %}
+            <p>Search for bands, people, and albums:</p>
+            <textarea name="query" rows="3" cols="60"></textarea>
+            <br>
+            <input type="submit" name="submit" value="Search">
+        </form>
+        
+        <!-- Cancel and return to profile -->
+        <form action="{% url 'index' %}" method="GET">
+            <input type="submit" name="submit" value="Cancel">
+        </form>
+        
+
+    </main>
+        
+    {% endblock %}
