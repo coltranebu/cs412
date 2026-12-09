@@ -1,0 +1,35 @@
+<!--
+project/templates/project/delete_song.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-07
+This page allows the user to delete a Song.
+-->
+{% extends 'project/base.html' %}
+
+    {% block content %}
+    
+    <main>
+        <!-- Hyperlink to return to Song editing -->
+        <a href="{% url 'edit_song' song.pk %}">
+            <p>Back</p>
+        </a>
+        <br>
+        <h1>Delete {{song.name}}?</h1>
+
+        <!-- Delete -->
+        <form method="POST">
+            {% csrf_token %}
+            <table>
+                {{new_log_form.as_table}}
+            </table>
+            <input type="submit" value="Delete">
+        </form>
+
+        <!-- Cancel -->
+        <form action="{% url 'edit_song' song.pk %}" method="GET">
+            <input type="submit" value="Cancel">
+        </form>
+        
+
+    </main>
+        
+    {% endblock %}

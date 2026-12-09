@@ -62,7 +62,27 @@ class CreateBandView(CreateView):
         """Return the Band specific to the CreateView in context."""
         # Get context dictionary
         context = super().get_context_data()
+        context['new_log_form'] = NewLog
         return context
+    
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            band = self.object,
+            entry_type = "Band",
+            crud = "Create",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class UpdateBandView(UpdateView):
     """Define a view which allows the user to edit a Band."""
@@ -79,7 +99,27 @@ class UpdateBandView(UpdateView):
         """Return the Band specific to the UpdateView in context."""
         # Get context dictionary
         context = super().get_context_data()
+        context['new_log_form'] = NewLog
         return context
+
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            band = self.object,
+            entry_type = "Band",
+            crud = "Update",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class CreatePersonView(CreateView):
     """Define a view which allows the user to create a Person."""
@@ -95,7 +135,27 @@ class CreatePersonView(CreateView):
         """Return the Person specific to the CreateView in context."""
         # Get context dictionary
         context = super().get_context_data()
+        context['new_log_form'] = NewLog
         return context
+
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            person = self.object,
+            entry_type = "Person",
+            crud = "Create",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class UpdatePersonView(UpdateView):
     """Define a view which allows the user to edit a Person."""
@@ -112,7 +172,27 @@ class UpdatePersonView(UpdateView):
         """Return the Person specific to the UpdateView in context."""
         # Get context dictionary
         context = super().get_context_data()
+        context['new_log_form'] = NewLog
         return context
+    
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            person = self.object,
+            entry_type = "Person",
+            crud = "Update",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class NewBandAlbumView(CreateView):
     """Define a view which allows the user to create an Album."""
@@ -129,19 +209,31 @@ class NewBandAlbumView(CreateView):
         context = super().get_context_data()
         pk = self.kwargs['pk']
         context['band'] = Band.objects.get(pk=pk)
+        context['new_log_form'] = NewLog
         return context
 
     def form_valid(self, form):
+        """Associate Album with Band on form submission and create Log."""
         pk = self.kwargs['pk']
         band = Band.objects.get(pk=pk)
         # Associate Band with Album
         form.instance.band = band
-        # Create Album
-        response = super().form_valid(form)
 
-        # MAKE LOG HERE
+        log = NewLog(self.request.POST)
 
-        return response
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            album = self.object,
+            entry_type = "Album",
+            crud = "Create",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class NewPersonAlbumView(CreateView):
     """Define a view which allows the user to create an Album."""
@@ -158,19 +250,31 @@ class NewPersonAlbumView(CreateView):
         context = super().get_context_data()
         pk = self.kwargs['pk']
         context['person'] = Person.objects.get(pk=pk)
+        context['new_log_form'] = NewLog
         return context
 
     def form_valid(self, form):
+        """Associate Album with Person on form submission."""
         pk = self.kwargs['pk']
         solo_artist = Person.objects.get(pk=pk)
         # Associate Person with Album
         form.instance.solo_artist = solo_artist
-        # Create Album
-        response = super().form_valid(form)
 
-        # MAKE LOG HERE
+        log = NewLog(self.request.POST)
 
-        return response
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            album = self.object,
+            entry_type = "Album",
+            crud = "Create",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class DeleteBandView(DeleteView):
     """Define a view which allows the user to delete a Band."""
@@ -186,11 +290,30 @@ class DeleteBandView(DeleteView):
         # Get Band corresponding to primary key
         band = Band.objects.get(pk=pk)
         context['band'] = band
+        context['new_log_form'] = NewLog
         return context
 
     def get_success_url(self):
         """Redirect user to band list after deletion."""
         return reverse('band_list')
+
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            entry_type = "Band",
+            crud = "Delete",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class DeletePersonView(DeleteView):
     """Define a view which allows the user to delete a Person."""
@@ -206,11 +329,30 @@ class DeletePersonView(DeleteView):
         # Get Person corresponding to primary key
         person = Person.objects.get(pk=pk)
         context['person'] = person
+        context['new_log_form'] = NewLog
         return context
 
     def get_success_url(self):
         """Redirect user to person list after deletion."""
         return reverse('person_list')
+    
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            entry_type = "Person",
+            crud = "Delete",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class NewBandMembershipView(CreateView):
     """Define a view which allows the user to create a Membership from a Band."""
@@ -231,19 +373,32 @@ class NewBandMembershipView(CreateView):
         # Get Band corresponding to primary key
         band = Band.objects.get(pk=pk)
         context['band'] = band
+        context['new_log_form'] = NewLog
         return context
     
     def form_valid(self, form):
+        """Add Band to Membership on form submission."""
         pk = self.kwargs['pk']
         band = Band.objects.get(pk=pk)
         # Associate Band with Membership
         form.instance.band = band
-        # Create Album
-        response = super().form_valid(form)
 
-        # MAKE LOG HERE
+        log = NewLog(self.request.POST)
 
-        return response
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            person = self.object.person,
+            entry_type = "Person",
+            crud = "Update",
+            name = self.object.person.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
+
 
 class NewPersonMembershipView(CreateView):
     """Define a view which allows the user to create a Membership from a Person."""
@@ -264,19 +419,31 @@ class NewPersonMembershipView(CreateView):
         # Get Person corresponding to primary key
         person = Person.objects.get(pk=pk)
         context['person'] = person
+        context['new_log_form'] = NewLog
         return context
     
     def form_valid(self, form):
+        """Add Person to Membership on form submission."""
         pk = self.kwargs['pk']
         person = Person.objects.get(pk=pk)
         # Associate Person with Membership
         form.instance.person = person
-        # Create Album
-        response = super().form_valid(form)
 
-        # MAKE LOG HERE
+        log = NewLog(self.request.POST)
 
-        return response
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            person = self.object.person,
+            entry_type = "Person",
+            crud = "Update",
+            name = self.object.person.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
 
 class DeleteMembershipView(DeleteView):
     """Define a view which allows the user to delete a Membership."""
@@ -292,6 +459,7 @@ class DeleteMembershipView(DeleteView):
         # Get Membership corresponding to primary key
         membership = Membership.objects.get(pk=pk)
         context['membership'] = membership
+        context['new_log_form'] = NewLog
         return context
 
     def get_success_url(self):
@@ -312,9 +480,11 @@ class SearchView(ListView):
         context['query'] = query
         # Add albums to context
         albums = self.get_queryset()
+        albums |= Album.objects.filter(pk__in=Song.objects.filter(name__contains=query).values('album'))
         context['albums'] = albums
         # Add bands to context
         bands = Band.objects.filter(name__contains=query)
+        bands |= Band.objects.filter(pk__in=Membership.objects.filter(person__in=Person.objects.filter(name__contains=query)).values('band'))
         context['bands'] = bands
         # Add people to context
         people = Person.objects.filter(name__contains=query)
@@ -337,3 +507,201 @@ class SearchView(ListView):
         """Return the Albums relevant to a query."""
         query = self.request.GET.get('query')
         return Album.objects.filter(name__contains=query)
+
+class UpdateAlbumView(UpdateView):
+    """Define a view which allows the user to edit an Album."""
+    model = Album
+    form_class = EditAlbum
+    template_name = "project/edit_album.html"
+
+    def get_success_url(self):
+        """Direct the user to an Album once it is edited."""
+        # pk = self.kwargs['pk']
+        return reverse('album', kwargs={'pk':self.object.pk})
+
+    def get_context_data(self, **kwargs):
+        """Return the Album specific to the UpdateView in context."""
+        # Get context dictionary
+        context = super().get_context_data()
+        context['new_log_form'] = NewLog
+        return context
+
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            album = self.object,
+            entry_type = "Album",
+            crud = "Update",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
+
+class DeleteAlbumView(DeleteView):
+    """Define a view which allows the user to delete an Album."""
+    model = Album
+    template_name = "project/delete_album.html"
+
+    def get_context_data(self, **kwargs):
+        """Return the Album specific to a deletion."""
+        # Get context dictionary
+        context = super().get_context_data()
+        # Get primary key of the album
+        pk = self.kwargs['pk']
+        # Get Album corresponding to primary key
+        album = Album.objects.get(pk=pk)
+        context['album'] = album
+        context['new_log_form'] = NewLog
+        return context
+
+    def get_success_url(self):
+        """Redirect user to artist after deletion."""
+        if self.object.band is None:
+            return reverse('person', kwargs={'pk':self.object.solo_artist.pk})
+        else:
+            return reverse('band', kwargs={'pk':self.object.band.pk})
+
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            entry_type = "Album",
+            crud = "Delete",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
+
+class CreateSongView(CreateView):
+    """Define a view which allows the user to create a Song."""
+    form_class = NewSong
+    template_name = "project/new_song.html"
+
+    def get_success_url(self):
+        """Direct the user to the song's album's editing page once it is created."""
+        # pk = self.kwargs['pk']
+        return reverse('edit_album', kwargs={'pk':self.object.album.pk})
+
+    def get_context_data(self, **kwargs):
+        """Return the Song specific to the CreateView in context."""
+        # Get context dictionary
+        context = super().get_context_data()
+        # Get primary key of the album
+        pk = self.kwargs['pk']
+        # Get Album corresponding to primary key
+        album = Album.objects.get(pk=pk)
+        context['album'] = album
+        context['new_log_form'] = NewLog
+        return context
+
+    def form_valid(self, form):
+        pk = self.kwargs['pk']
+        album = Album.objects.get(pk=pk)
+        # Associate Song with Album
+        form.instance.album = album
+        # Create Album
+        response = super().form_valid(form)
+
+        # MAKE LOG HERE
+
+        return response
+
+class UpdateSongView(UpdateView):
+    """Define a view which allows the user to edit a Song."""
+    model = Song
+    form_class = EditSong
+    template_name = "project/edit_song.html"
+
+    def get_success_url(self):
+        """Direct the user to an Album edit page once it is edited."""
+        return reverse('edit_album', kwargs={'pk':self.object.album.pk})
+
+    def get_context_data(self, **kwargs):
+        """Return the Song specific to the UpdateView in context."""
+        # Get context dictionary
+        context = super().get_context_data()
+        context['new_log_form'] = NewLog
+        return context
+    
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            song = self.object,
+            entry_type = "Song",
+            crud = "Update",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
+
+class DeleteSongView(DeleteView):
+    """Define a view which allows the user to delete a Song."""
+    model = Song
+    template_name = "project/delete_song.html"
+
+    def get_context_data(self, **kwargs):
+        """Return the Song specific to a deletion."""
+        # Get context dictionary
+        context = super().get_context_data()
+        # Get primary key of the album
+        pk = self.kwargs['pk']
+        # Get Album corresponding to primary key
+        song = Song.objects.get(pk=pk)
+        context['song'] = song
+        context['new_log_form'] = NewLog
+        return context
+
+    def get_success_url(self):
+        """Redirect user to album edit page after deletion."""
+        return reverse('edit_album', kwargs={'pk':self.object.album.pk})
+
+    def form_valid(self, form):
+        """Create log on form submission."""
+
+        log = NewLog(self.request.POST)
+
+        valid_form = super().form_valid(form)
+        log.save()
+
+        Log.objects.create(
+            entry_type = "Song",
+            crud = "Delete",
+            name = self.object.name,
+            editor = log.instance.editor,
+            summary = log.instance.summary
+        )
+
+        return valid_form
+
+class LogsView(ListView):
+    """Define a view which displays all Logs in a table."""
+    model = Log
+    template_name = "project/logs.html"
+    context_object_name = "logs"
+
+    def get_queryset(self):
+        """Return the logs in reverse order."""
+        return Log.objects.all().order_by('-pk')

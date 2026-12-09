@@ -8,7 +8,7 @@ This page allows the user to update a Person.
     {% block content %}
     
     <main>
-        <!-- Hyperlink to return to Band -->
+        <!-- Hyperlink to return to Person -->
         <a href="{% url 'person' person.pk %}">
             <p>Back</p>
         </a>
@@ -17,7 +17,7 @@ This page allows the user to update a Person.
             Edit {{person.name}}
         </h1>
 
-        <!-- Form to update a post -->
+        <!-- Form to update a person -->
         <form action="{% url 'edit_person' person.pk %}" method="POST" 
         enctype="multipart/form-data">
             {% csrf_token %}
@@ -39,12 +39,13 @@ This page allows the user to update a Person.
                         <a href="{% url 'delete_person' person.pk %}">Delete person</a>
                     </td>
                 </tr>
+                {{new_log_form.as_table}}
             </table>
             <br>
             <input type="submit" name="submit" value="Edit">
         </form>
         
-        <!-- Cancel and return to profile -->
+        <!-- Cancel and return to person -->
         <form action="{% url 'person' person.pk %}" method="GET">
             <input type="submit" name="submit" value="Cancel">
         </form>

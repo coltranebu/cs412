@@ -64,6 +64,7 @@ This is the "Album" page, which displays the details of one Album.
                     {{album.bio}}
                 </p>
             {% endif %}
+            <a href="{% url 'edit_album' album.pk %}">Edit release</a>
         </div>
     </div>
 

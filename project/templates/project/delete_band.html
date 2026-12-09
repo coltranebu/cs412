@@ -18,11 +18,14 @@ This page allows the user to delete a Band.
         <!-- Delete -->
         <form method="POST">
             {% csrf_token %}
+            <table>
+                {{new_log_form.as_table}}
+            </table>
             <input type="submit" value="Delete">
         </form>
 
         <!-- Cancel -->
-        <form action="{% url 'band' band.pk %}" method="GET">
+        <form action="{% url 'edit_band' band.pk %}" method="GET">
             <input type="submit" value="Cancel">
         </form>
         

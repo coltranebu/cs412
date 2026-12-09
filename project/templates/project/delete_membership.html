@@ -18,6 +18,9 @@ This page allows the user to delete a Membership.
         <!-- Delete -->
         <form method="POST">
             {% csrf_token %}
+            <table>
+                {{new_log_form.as_table}}
+            </table>
             <input type="submit" value="Remove">
         </form>
 

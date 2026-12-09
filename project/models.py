@@ -148,7 +148,8 @@ class Log(models.Model):
     band = models.ForeignKey(Band, on_delete=models.SET_NULL, null=True, blank=True)
     album = models.ForeignKey(Album, on_delete=models.SET_NULL, null=True, blank=True)
     song = models.ForeignKey(Song, on_delete=models.SET_NULL, null=True, blank=True)
-    log_type = models.TextField(blank=True)
+    entry_type = models.TextField(blank=True)
+    crud = models.TextField(blank=True)
     name = models.TextField(blank=True)
     editor = models.TextField(blank=True)
     summary = models.TextField(blank=True)
@@ -156,4 +157,4 @@ class Log(models.Model):
 
     def __str__(self):
         """Return a string representation of a Song."""
-        return f'{self.editor} edited {self.log_type} "{self.name}" at {self.timestamp}: "{self.summary}"'
+        return f'{self.editor} edited {self.entry_type} "{self.name}" at {self.timestamp}: "{self.summary}"'

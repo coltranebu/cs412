@@ -1,0 +1,55 @@
+<!--
+project/templates/project/logs.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-07
+This is the "Log List" page, which displays every Log in the database.
+-->
+{% extends 'project/base.html' %}
+{% load static %}
+{% block content %}
+
+<main>
+    <h1>Logs</h1>
+
+    <table>
+        <tr>
+            <th>Editor</th>
+            <th>Log Type</th>
+            <th>Entry Type</th>
+            <th>Entry</th>
+            <th>Summary</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for log in logs %}
+            <tr>
+                <td>{{log.editor}}</td>
+                <td>{{log.crud}}</td>
+                <td>{{log.entry_type}}</td>
+                <td>
+                    {% if log.person %}
+                        <a href="{% url 'person' log.person.pk %}">
+                            {{log.person.name}}
+                        </a>
+                    {% elif log.band %}
+                        <a href="{% url 'band' log.band.pk %}">
+                            {{log.band.name}}
+                        </a>
+                    {% elif log.album %}
+                        <a href="{% url 'album' log.album.pk %}">
+                            {{log.album.name}}
+                        </a>
+                    {% elif log.song %}
+                        <a href="{% url 'album' log.song.album.pk %}">
+                            {{log.song.name}}
+                        </a>
+                    {% else %}
+                        <div class="tooltip" title="Deleted entry">{{log.name}}</div>
+                    {% endif %}
+                </td>
+                <td>{{log.summary}}</td>
+                <td>{{log.timestamp}}</td>
+            </tr>
+        {% endfor %}
+    </table>
+</main>
+    
+{% endblock %}

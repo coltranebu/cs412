@@ -1,0 +1,67 @@
+<!--
+project/templates/project/edit_album.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-07
+This page allows the user to update an Album.
+-->
+{% extends 'project/base.html' %}
+
+    {% block content %}
+    
+    <main>
+        <!-- Hyperlink to return to Album -->
+        <a href="{% url 'album' album.pk %}">
+            <p>Back</p>
+        </a>
+        <br>
+        <h1>
+            Edit {{album.name}}
+        </h1>
+
+        <!-- Form to update an album -->
+        <form action="{% url 'edit_album' album.pk %}" method="POST" 
+        enctype="multipart/form-data">
+            {% csrf_token %}
+            <table>
+                {{form.as_table}}
+                {% if album.get_songs %}
+                    <tr>
+                        <td>
+                            Tracklist:
+                        </td>
+                    </tr>
+                    {% for song in album.get_songs %}
+                        <tr>
+                            <td>
+                                {{song.track_number}}. {{song.name}} ({{song.duration}})
+                            </td>
+                            <td>
+                                <a href="{% url 'edit_song' song.pk %}">Edit song</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% endif %}
+                <tr>
+                    <td>
+                        <a href="{% url 'new_song' album.pk %}">Add song</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <a href="{% url 'delete_album' album.pk %}">Delete release</a>
+                    </td>
+                </tr>
+                {{new_log_form.as_table}}
+            </table>
+            <br>
+            <input type="submit" name="submit" value="Edit">
+        </form>
+        
+        <!-- Cancel and return to album -->
+        <form action="{% url 'album' album.pk %}" method="GET">
+            <input type="submit" name="submit" value="Cancel">
+        </form>
+        
+
+    </main>
+        
+    {% endblock %}

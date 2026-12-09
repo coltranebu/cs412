@@ -1,0 +1,45 @@
+<!--
+project/templates/project/edit_song.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-07
+This page allows the user to edit a Song.
+-->
+{% extends 'project/base.html' %}
+
+    {% block content %}
+    
+    <main>
+        <!-- Hyperlink to return to Album edit page -->
+        <a href="{% url 'edit_album' song.album.pk %}">
+            <p>Back</p>
+        </a>
+        <br>
+        <h1>
+            Edit {{song.name}}
+        </h1>
+
+        <!-- Form to update a person -->
+        <form action="{% url 'edit_song' song.pk %}" method="POST" 
+        enctype="multipart/form-data">
+            {% csrf_token %}
+            <table>
+                {{form.as_table}}
+                <tr>
+                    <td>
+                        <a href="{% url 'delete_song' song.pk %}">Delete song</a>
+                    </td>
+                </tr>
+                {{new_log_form.as_table}}
+            </table>
+            <br>
+            <input type="submit" name="submit" value="Edit">
+        </form>
+        
+        <!-- Cancel and return to Album edit page -->
+        <form action="{% url 'edit_album' song.album.pk %}" method="GET">
+            <input type="submit" name="submit" value="Cancel">
+        </form>
+        
+
+    </main>
+        
+    {% endblock %}

@@ -218,3 +218,9 @@ a:active {
     font-family: Arial, sans-serif;
     display: block;
 }
+
+.tooltip {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    cursor: help;
+}

@@ -17,7 +17,7 @@ This page allows the user to update a Band.
             Edit {{band.name}}
         </h1>
 
-        <!-- Form to update a post -->
+        <!-- Form to update a Band -->
         <form action="{% url 'edit_band' band.pk %}" method="POST" 
         enctype="multipart/form-data">
             {% csrf_token %}
@@ -39,12 +39,13 @@ This page allows the user to update a Band.
                         <a href="{% url 'delete_band' band.pk %}">Delete band</a>
                     </td>
                 </tr>
+                {{new_log_form.as_table}}
             </table>
             <br>
             <input type="submit" name="submit" value="Edit">
         </form>
 
-        <!-- Cancel and return to profile -->
+        <!-- Cancel and return to band -->
         <form action="{% url 'band' band.pk %}" method="GET">
             <input type="submit" name="submit" value="Cancel">
         </form>

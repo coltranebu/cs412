@@ -53,3 +53,31 @@ class NewPersonMembership(forms.ModelForm):
         """Define a class containing the meta aspects of NewPersonMembership."""
         model = Membership
         fields = ['band']
+
+class EditAlbum(forms.ModelForm):
+    """Define a class which creates a form to edit an Album."""
+    class Meta:
+        """Define a class containing the meta aspects of EditAlbum."""
+        model = Album
+        fields = ['name','release','album_type','bio','year','genre','cover']
+
+class NewSong(forms.ModelForm):
+    """Define a class which creates a form to create a Song."""
+    class Meta:
+        """Define a class containing the meta aspects of NewSong."""
+        model = Song
+        fields = ['name', 'duration', 'track_number']
+
+class EditSong(forms.ModelForm):
+    """Define a class which creates a form to edit a Song."""
+    class Meta:
+        """Define a class containing the meta aspects of EditSong."""
+        model = Song
+        fields = ['name', 'duration', 'track_number']
+
+class NewLog(forms.ModelForm):
+    """Define a class which creates a form to create a Log."""
+    class Meta:
+        """Define a class containing the meta aspects of NewLog."""
+        model = Log
+        fields = ['editor', 'summary']
