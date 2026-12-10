@@ -142,6 +142,17 @@ class Song(models.Model):
         """Return a string representation of a Song."""
         return f'{self.name}'
 
+    def get_duration(self):
+        """Return the duration of a song. If invalid, return None."""
+        split_duration = self.duration.split(":")
+        # Only return something if in valid format
+        if len(split_duration) == 2 and split_duration[0].isdigit() \
+            and split_duration[1].isdigit():
+            return int(split_duration[0]) * 60 + int(split_duration[1]) 
+        else:
+            return None
+
+
 class Log(models.Model):
     """Define a Log class which describes a change to the database."""
     person = models.ForeignKey(Person, on_delete=models.SET_NULL, null=True, blank=True)

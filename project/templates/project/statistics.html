@@ -1,0 +1,62 @@
+<!--
+project/templates/project/statistics.html
+Coltrane Margosian. coltrane@bu.edu. 2026-12-10
+This is the "Statistics" page, which displays various statistics regarding the
+database.
+-->
+{% extends 'project/base.html' %}
+{% load static %}
+{% block content %}
+
+<main>
+    <h1>Statistics</h1>
+
+    <h2>Incomplete articles</h2>
+    <p>An article (band/person/album) is incomplete if not all of its fields 
+        are filled out.</p>
+    <ul>
+        <li>Incomplete bands:
+            {{total_incomplete_bands_number}}/{{total_bands_number}}
+            ({{incomplete_bands_percentage}}% are incomplete)
+            <ul>
+                <li>
+                    <a href="{% url 'band' random_incomplete_band.pk %}">
+                        Go to random incomplete band
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <li>Incomplete people:
+            {{total_incomplete_people_number}}/{{total_people_number}}
+            ({{incomplete_people_percentage}}% are incomplete)
+            <ul>
+                <li>
+                    <a href="{% url 'person' random_incomplete_person.pk %}">
+                        Go to random incomplete person
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <li>Incomplete albums:
+            {{total_incomplete_albums_number}}/{{total_albums_number}}
+            ({{incomplete_albums_percentage}}% are incomplete)
+            <ul>
+                <li>
+                    <a href="{% url 'album' random_incomplete_album.pk %}">
+                        Go to random incomplete album
+                    </a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Song durations</h2>
+    <ul>
+        <li>Number of songs with durations: {{num_duration_songs}}</li>
+        <li>Longest song: <a href="{% url 'album' song_max_duration.album.pk %}">{{song_max_duration.album.get_artist_name}} - {{song_max_duration.name}}</a> ({{song_max_duration.duration}})</li>
+        <li>Shortest song: <a href="{% url 'album' song_min_duration.album.pk %}">{{song_min_duration.album.get_artist_name}} - {{song_min_duration.name}}</a> ({{song_min_duration.duration}})</li>
+        <li>Average song duration: {{avg_song_duration}}</li>
+    </ul>
+</main>
+    
+{% endblock %}

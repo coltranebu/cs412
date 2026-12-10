@@ -9,6 +9,7 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView,\
 DeleteView, TemplateView
 from .models import *
 from .forms import *
+import random, math
 
 # Create your views here.
 
@@ -108,7 +109,7 @@ class UpdateBandView(UpdateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             band = self.object,
@@ -705,3 +706,92 @@ class LogsView(ListView):
     def get_queryset(self):
         """Return the logs in reverse order."""
         return Log.objects.all().order_by('-pk')
+
+class StatisticsView(TemplateView):
+    """Define a view which displays various statistics regarding the
+    database."""
+
+    """
+    - Genres most represented
+    - Min, max, avg song length
+    - Percentage of articles with incomplete information
+      - Button to take to random article with incomplete information
+    """
+    template_name = "project/statistics.html"
+
+    def get_context_data(self, **kwargs):
+        """Add statistics as context variables."""
+        # Empty, but this is better for scalability.
+        context = super().get_context_data()
+
+        # INCOMPLETE ARTICLES
+        # Bands with incomplete information
+        incomplete_bands = Band.objects.none()
+        for band in Band.objects.all():
+            if not (band.place_of_origin and band.bio and band.image):
+                incomplete_bands |= Band.objects.filter(pk=band.pk)
+
+        # People with incomplete information
+        incomplete_people = Person.objects.none()
+        for person in Person.objects.all():
+            if not (person.place_of_origin and person.birth_year and \
+                person.death_year and person.bio and person.image):
+                incomplete_people |= Person.objects.filter(pk=person.pk)
+
+        # Albums with incomplete information
+        incomplete_albums = Album.objects.none()
+        for album in Album.objects.all():
+            if not (album.release and album.album_type and album.bio and \
+                album.year and album.genre and album.cover):
+                incomplete_albums |= Album.objects.filter(pk=album.pk)
+
+        incomplete_bands_percentage = \
+            incomplete_bands.count() / Band.objects.all().count()
+        incomplete_people_percentage = \
+            incomplete_people.count() / Person.objects.all().count()
+        incomplete_albums_percentage = \
+            incomplete_albums.count() / Album.objects.all().count()
+
+        random_incomplete_band = random.choice(list(incomplete_bands))
+        random_incomplete_person = random.choice(list(incomplete_people))
+        random_incomplete_album = random.choice(list(incomplete_albums))
+
+        # Add all of the above data to context
+        context['total_bands_number'] = Band.objects.all().count()
+        context['total_people_number'] = Person.objects.all().count()
+        context['total_albums_number'] = Album.objects.all().count()
+        context['total_incomplete_bands_number'] = incomplete_bands.count()
+        context['total_incomplete_people_number'] = incomplete_people.count()
+        context['total_incomplete_albums_number'] = incomplete_albums.count()
+        context['incomplete_bands_percentage'] = math.floor(round(incomplete_bands_percentage, 2) * 100)
+        context['incomplete_people_percentage'] = math.floor(round(incomplete_people_percentage, 2) * 100)
+        context['incomplete_albums_percentage'] = math.floor(round(incomplete_albums_percentage, 2) * 100)
+        context['random_incomplete_band'] = random_incomplete_band
+        context['random_incomplete_person'] = random_incomplete_person
+        context['random_incomplete_album'] = random_incomplete_album
+
+        # SONG DURATIONS
+        song_min_duration = None
+        song_max_duration = None
+        total_song_duration = 0
+
+        # Iterate through each song to determine the above variables
+        for song in Song.objects.all():
+            if song_min_duration == None or song.get_duration() < song_min_duration.get_duration():
+                song_min_duration = song
+            if song_max_duration == None or song.get_duration() > song_max_duration.get_duration():
+                song_max_duration = song
+            total_song_duration += song.get_duration()
+        
+        # Calculate average song duration
+        avg_song_seconds = total_song_duration / Song.objects.exclude(duration__exact="").count()
+        avg_song_duration = str(math.floor(avg_song_seconds / 60)) + ":" + \
+            (str(math.floor(round((avg_song_seconds % 60), 0))))
+
+        # Add all of the necessary above variables to context
+        context['num_duration_songs'] = Song.objects.exclude(duration__exact="").count()
+        context['song_min_duration'] = song_min_duration
+        context['song_max_duration'] = song_max_duration
+        context['avg_song_duration'] = avg_song_duration
+
+        return context

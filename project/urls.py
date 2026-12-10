@@ -31,4 +31,5 @@ urlpatterns = [
     path('song/<int:pk>/delete', DeleteSongView.as_view(), name="delete_song"),
     path('search', SearchView.as_view(), name="search"),
     path('logs', LogsView.as_view(), name="logs"),
+    path('statistics', StatisticsView.as_view(), name="statistics"),
 ]
