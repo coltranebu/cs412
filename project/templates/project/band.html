@@ -34,6 +34,7 @@ This is the "Band" page, which displays the details of one Band.
                         <td>Members:</td>
                         <td>
                             {% for person in band.get_members %}
+                                <!-- Must be one long line for formatting -->
                                 <a href="{% url 'person' person.pk %}">{{person.name}}</a>{% if person.pk != band.get_members.last.pk %},{% endif %} 
                             {% endfor %}
                         </td>
@@ -51,6 +52,7 @@ This is the "Band" page, which displays the details of one Band.
         </div>
     </div>
 
+    <!-- Display albums by band -->
     {% if band.get_albums %}
         <h2 class="body-header">Albums by {{band.name}}</h2>
         <div class="grid-container">
@@ -59,18 +61,30 @@ This is the "Band" page, which displays the details of one Band.
                 <div class="grid-item">
                     <!-- Display name -->
                     {% if rec.band.name %}
-                        <a href="{% url 'band' rec.band.pk %}">{{rec.band.name}}</a> - <a href="{% url 'album' rec.pk %}">{{rec.name}}</a>
+                        <a href="{% url 'band' rec.band.pk %}">
+                            {{rec.band.name}}
+                        </a> - <a href="{% url 'album' rec.pk %}">
+                            {{rec.name}}
+                        </a>
                     {% elif rec.solo_artist.name %}
-                        <a href="{% url 'person' rec.solo_artist.pk %}">{{rec.solo_artist.name}}</a> - <a href="{% url 'album' rec.pk %}">{{rec.name}}</a>
+                        <a href="{% url 'person' rec.solo_artist.pk %}">
+                            {{rec.solo_artist.name}}</a>
+                             - <a href="{% url 'album' rec.pk %}">
+                                {{rec.name}}
+                            </a>
                     {% else %}
                         <a href="{% url 'album' rec.pk %}">{{rec.name}}</a>
                     {% endif %}
                     
                     <!-- Display image in the form of a link to album -->
                     {% if rec.cover %}
-                        <a href="{% url 'album' rec.pk %}"><img src="{{rec.cover.url}}"></a>
+                        <a href="{% url 'album' rec.pk %}">
+                            <img src="{{rec.cover.url}}">
+                        </a>
                     {% else %}
-                        <a href="{% url 'album' rec.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
+                        <a href="{% url 'album' rec.pk %}">
+                            <img src="{% static 'project/img/missing.png' %}">
+                        </a>
                     {% endif %}
                     
                 </div>

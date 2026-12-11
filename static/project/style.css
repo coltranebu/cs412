@@ -46,6 +46,7 @@ body {
     background-image: linear-gradient(to bottom, #ffffff, #eeeeee);
     background-repeat: no-repeat;
     background-attachment: fixed;
+    font-family: Arial, sans-serif;
 }
 
 main {
@@ -162,23 +163,23 @@ a:active {
     color: black;
 }
 
-.page-header a:link {
+.page-header a:link, form table a:link, li a:link, li a:visited {
     color: blue;
     text-decoration-line: none;
 }
 
-.page-header a:visited {
+.page-header a:visited, form table a:visited {
     color: purple;
     text-decoration-line: none;
 }
 
-.page-header a:hover {
+.page-header a:hover, form table a:hover, li a:hover {
     color: #07b;
     text-decoration-line: underline;
     cursor: pointer;
 }
 
-.page-header a:active {
+.page-header a:active, form table a:active, li a:active {
     color: #07b;
     text-decoration-line: underline;
 }
@@ -189,22 +190,22 @@ a:active {
     margin-right: 1%;
 }
 
-.tracklist {
+.tracklist, .logs {
     width: 100%;
     padding: 0;
     border-spacing: 0;
 }
 
-.tracklist tr {
+.tracklist tr, .logs tr {
     border-bottom: 1px solid red;
     padding: 0;
 }
 
-.tracklist tr:nth-child(even) {
+.tracklist tr:nth-child(even), .logs tr:nth-child(even) {
     background-color: #eeeeee;
 }
 
-.tracklist td {
+.tracklist td, .logs td {
     width: fit-content;
     padding: 0;
 }
@@ -223,4 +224,39 @@ a:active {
     text-decoration: underline;
     text-decoration-style: dotted;
     cursor: help;
+}
+
+form {
+    font-family: Arial;
+    margin: auto;
+}
+
+form th {
+    text-align: right;
+}
+
+form table {
+    margin: auto;
+}
+
+.tracklist-row {
+    border-bottom: 1px solid red;
+    padding: 0;
+}
+
+.tracklist-row:nth-child(even) {
+    background-color: #eeeeee;
+}
+
+.tracklist-row td {
+    width: fit-content;
+    padding: 0;
+}
+
+.tracklist-duration {
+    text-align: right;
+}
+
+.search-wrapper p, .search-wrapper form {
+    text-align: center;
 }

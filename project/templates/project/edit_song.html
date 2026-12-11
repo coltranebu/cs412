@@ -25,7 +25,9 @@ This page allows the user to edit a Song.
                 {{form.as_table}}
                 <tr>
                     <td>
-                        <a href="{% url 'delete_song' song.pk %}">Delete song</a>
+                        <a href="{% url 'delete_song' song.pk %}">
+                            Delete song
+                        </a>
                     </td>
                 </tr>
                 {{new_log_form.as_table}}

@@ -8,6 +8,7 @@ This page allows the user to create a Membership from a Person.
     {% block content %}
     
     <main>
+        <h1>Add {{person.name}} to a band</h1>
         <!-- Form to create a Membership -->
         <form action="{% url 'new_person_membership' person.pk %}" method="POST" 
         enctype="multipart/form-data">

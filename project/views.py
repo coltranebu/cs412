@@ -72,7 +72,7 @@ class CreateBandView(CreateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             band = self.object,
@@ -145,7 +145,7 @@ class CreatePersonView(CreateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             person = self.object,
@@ -182,7 +182,7 @@ class UpdatePersonView(UpdateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             person = self.object,
@@ -223,7 +223,7 @@ class NewBandAlbumView(CreateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             album = self.object,
@@ -264,7 +264,7 @@ class NewPersonAlbumView(CreateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             album = self.object,
@@ -304,7 +304,7 @@ class DeleteBandView(DeleteView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             entry_type = "Band",
@@ -343,7 +343,7 @@ class DeletePersonView(DeleteView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             entry_type = "Person",
@@ -387,7 +387,7 @@ class NewBandMembershipView(CreateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             person = self.object.person,
@@ -433,7 +433,7 @@ class NewPersonMembershipView(CreateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             person = self.object.person,
@@ -533,7 +533,7 @@ class UpdateAlbumView(UpdateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             album = self.object,
@@ -576,7 +576,7 @@ class DeleteAlbumView(DeleteView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             entry_type = "Album",
@@ -645,7 +645,7 @@ class UpdateSongView(UpdateView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             song = self.object,
@@ -685,7 +685,7 @@ class DeleteSongView(DeleteView):
         log = NewLog(self.request.POST)
 
         valid_form = super().form_valid(form)
-        log.save()
+        log.save(commit=False)
 
         Log.objects.create(
             entry_type = "Song",
@@ -763,9 +763,12 @@ class StatisticsView(TemplateView):
         context['total_incomplete_bands_number'] = incomplete_bands.count()
         context['total_incomplete_people_number'] = incomplete_people.count()
         context['total_incomplete_albums_number'] = incomplete_albums.count()
-        context['incomplete_bands_percentage'] = math.floor(round(incomplete_bands_percentage, 2) * 100)
-        context['incomplete_people_percentage'] = math.floor(round(incomplete_people_percentage, 2) * 100)
-        context['incomplete_albums_percentage'] = math.floor(round(incomplete_albums_percentage, 2) * 100)
+        context['incomplete_bands_percentage'] = \
+            math.floor(round(incomplete_bands_percentage, 2) * 100)
+        context['incomplete_people_percentage'] = \
+            math.floor(round(incomplete_people_percentage, 2) * 100)
+        context['incomplete_albums_percentage'] = \
+            math.floor(round(incomplete_albums_percentage, 2) * 100)
         context['random_incomplete_band'] = random_incomplete_band
         context['random_incomplete_person'] = random_incomplete_person
         context['random_incomplete_album'] = random_incomplete_album
@@ -777,21 +780,32 @@ class StatisticsView(TemplateView):
 
         # Iterate through each song to determine the above variables
         for song in Song.objects.all():
-            if song_min_duration == None or song.get_duration() < song_min_duration.get_duration():
+            if song_min_duration == None or song.get_duration() < \
+                song_min_duration.get_duration():
                 song_min_duration = song
-            if song_max_duration == None or song.get_duration() > song_max_duration.get_duration():
+            if song_max_duration == None or song.get_duration() > \
+                song_max_duration.get_duration():
                 song_max_duration = song
             total_song_duration += song.get_duration()
         
         # Calculate average song duration
-        avg_song_seconds = total_song_duration / Song.objects.exclude(duration__exact="").count()
+        avg_song_seconds = total_song_duration / \
+            Song.objects.exclude(duration__exact="").count()
         avg_song_duration = str(math.floor(avg_song_seconds / 60)) + ":" + \
             (str(math.floor(round((avg_song_seconds % 60), 0))))
 
         # Add all of the necessary above variables to context
-        context['num_duration_songs'] = Song.objects.exclude(duration__exact="").count()
+        context['num_duration_songs'] = \
+            Song.objects.exclude(duration__exact="").count()
         context['song_min_duration'] = song_min_duration
         context['song_max_duration'] = song_max_duration
         context['avg_song_duration'] = avg_song_duration
+
+        # GENRE STATISTICS
+        genre_albums = []
+        for album in Album.objects.exclude(genre__exact="").order_by("genre"):
+            if not (str(album.genre) + ": " + str(Album.objects.filter(genre=album.genre).count()) + " albums" in genre_albums):
+                genre_albums.append(str(album.genre) + ": " + str(Album.objects.filter(genre=album.genre).count()) + " albums")
+        context['genre_albums'] = genre_albums
 
         return context

@@ -24,19 +24,28 @@ This page allows the user to update a Person.
             <table>
                 {{form.as_table}}
 
+                <!-- Display which bands the person is in -->
                 {% if person.get_bands %}
                     <tr><td>Bands:</td></tr>
                     {% for membership in person.get_memberships %}
                     <tr>
-                        <td><a href="{% url 'band' membership.band.pk %}">{{membership.band.name}}</a></td>
-                        <td><a href="{% url 'delete_membership' membership.pk %}">Remove band</a></td>
+                        <td><a href="{% url 'band' membership.band.pk %}">
+                            {{membership.band.name}}</a>
+                        </td>
+                        <td>
+                            <a
+                            href="{% url 'delete_membership' membership.pk %}">
+                            Remove band</a>
+                        </td>
                     </tr>
                     {% endfor %}
                 {% endif %}
-                <tr><td><a href="{% url 'new_person_membership' person.pk %}">Add band</a></td></tr>
+                <tr><td><a href="{% url 'new_person_membership' person.pk %}">
+                    Add band</a></td></tr>
                 <tr>
                     <td>
-                        <a href="{% url 'delete_person' person.pk %}">Delete person</a>
+                        <a href="{% url 'delete_person' person.pk %}">
+                            Delete person</a>
                     </td>
                 </tr>
                 {{new_log_form.as_table}}

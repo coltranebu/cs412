@@ -8,6 +8,7 @@ This page allows the user to create an Album for a Band.
     {% block content %}
     
     <main>
+        <h1>New {{band.name}} album</h1>
         <!-- Form to create a Band Album -->
         <form action="{% url 'new_band_album' band.pk %}" method="POST" 
         enctype="multipart/form-data">

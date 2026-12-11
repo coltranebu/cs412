@@ -23,6 +23,7 @@ This page allows the user to update an Album.
             {% csrf_token %}
             <table>
                 {{form.as_table}}
+                <!-- Tracklist information -->
                 {% if album.get_songs %}
                     <tr>
                         <td>
@@ -30,24 +31,33 @@ This page allows the user to update an Album.
                         </td>
                     </tr>
                     {% for song in album.get_songs %}
-                        <tr>
+                        <tr class="tracklist-row">
                             <td>
-                                {{song.track_number}}. {{song.name}} ({{song.duration}})
+                                {{song.track_number}}. 
+                                {{song.name}} 
+                                ({{song.duration}})
                             </td>
-                            <td>
-                                <a href="{% url 'edit_song' song.pk %}">Edit song</a>
+                            <!-- Edit track -->
+                            <td class="tracklist-duration">
+                                <a href="{% url 'edit_song' song.pk %}">
+                                    Edit song
+                                </a>
                             </td>
                         </tr>
                     {% endfor %}
                 {% endif %}
+                <!-- New track -->
                 <tr>
                     <td>
                         <a href="{% url 'new_song' album.pk %}">Add song</a>
                     </td>
                 </tr>
+                <!-- Delete track -->
                 <tr>
                     <td>
-                        <a href="{% url 'delete_album' album.pk %}">Delete release</a>
+                        <a href="{% url 'delete_album' album.pk %}">
+                            Delete release
+                        </a>
                     </td>
                 </tr>
                 {{new_log_form.as_table}}

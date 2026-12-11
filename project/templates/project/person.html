@@ -45,11 +45,13 @@ This is the "Person" page, which displays the details of one Person.
                         <td>{{person.death_year}}</td>
                     </tr>
                 {% endif %}
+                <!-- Display all bands the Person is a part of -->
                 {% if person.get_bands %}
                     <tr>
                         <td>Member of:</td>
                         <td>
                             {% for band in person.get_bands %}
+                                <!-- Must be one long line for formatting -->
                                 <a href="{% url 'band' band.pk %}">{{band.name}}</a>{% if band.pk != person.get_bands.last.pk %},{% endif %} 
                             {% endfor %}
                         </td>
@@ -67,6 +69,7 @@ This is the "Person" page, which displays the details of one Person.
         </div>
     </div>
 
+    <!-- Display solo albums -->
     {% if person.get_solo_albums %}
         <h2 class="body-header">Solo releases by {{person.name}}</h2>
         <div class="grid-container">
@@ -77,9 +80,13 @@ This is the "Person" page, which displays the details of one Person.
                     <a href="{% url 'album' rec.pk %}">{{rec.name}}</a>
                     <!-- Display image in the form of a link to album -->
                     {% if rec.cover %}
-                        <a href="{% url 'album' rec.pk %}"><img src="{{rec.cover.url}}"></a>
+                        <a href="{% url 'album' rec.pk %}">
+                            <img src="{{rec.cover.url}}">
+                        </a>
                     {% else %}
-                        <a href="{% url 'album' rec.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
+                        <a href="{% url 'album' rec.pk %}">
+                            <img src="{% static 'project/img/missing.png' %}">
+                        </a>
                     {% endif %}    
                 </div>
             {% endfor %}
@@ -88,6 +95,7 @@ This is the "Person" page, which displays the details of one Person.
 
     <br>
 
+    <!-- Display band albums -->
     {% if person.get_band_albums %}
         <h2 class="body-header">Releases {{person.name}} contributed to</h2>
         <div class="grid-container">
@@ -98,9 +106,13 @@ This is the "Person" page, which displays the details of one Person.
                     <a href="{% url 'album' rec.pk %}">{{rec.name}}</a>
                     <!-- Display image in the form of a link to album -->
                     {% if rec.cover %}
-                        <a href="{% url 'album' rec.pk %}"><img src="{{rec.cover.url}}"></a>
+                        <a href="{% url 'album' rec.pk %}">
+                            <img src="{{rec.cover.url}}">
+                        </a>
                     {% else %}
-                        <a href="{% url 'album' rec.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
+                        <a href="{% url 'album' rec.pk %}">
+                            <img src="{% static 'project/img/missing.png' %}">
+                        </a>
                     {% endif %}    
                 </div>
             {% endfor %}

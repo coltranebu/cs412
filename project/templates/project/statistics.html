@@ -11,9 +11,14 @@ database.
 <main>
     <h1>Statistics</h1>
 
+    <!-- Each header exactly describes the section -->
+
     <h2>Incomplete articles</h2>
     <p>An article (band/person/album) is incomplete if not all of its fields 
         are filled out.</p>
+    <p><b>Want to contribute to WikaWika and need somewhere to start?
+        Click one of the links below!
+    </b></p>
     <ul>
         <li>Incomplete bands:
             {{total_incomplete_bands_number}}/{{total_bands_number}}
@@ -50,12 +55,31 @@ database.
         </li>
     </ul>
 
+    <br>
     <h2>Song durations</h2>
     <ul>
         <li>Number of songs with durations: {{num_duration_songs}}</li>
-        <li>Longest song: <a href="{% url 'album' song_max_duration.album.pk %}">{{song_max_duration.album.get_artist_name}} - {{song_max_duration.name}}</a> ({{song_max_duration.duration}})</li>
-        <li>Shortest song: <a href="{% url 'album' song_min_duration.album.pk %}">{{song_min_duration.album.get_artist_name}} - {{song_min_duration.name}}</a> ({{song_min_duration.duration}})</li>
+        <li>Longest song: 
+            <a href="{% url 'album' song_max_duration.album.pk %}">
+                {{song_max_duration.album.get_artist_name}} 
+                - {{song_max_duration.name}}</a> 
+                ({{song_max_duration.duration}})</li>
+        <li>Shortest song: 
+            <a href="{% url 'album' song_min_duration.album.pk %}">
+                {{song_min_duration.album.get_artist_name}}
+                 - {{song_min_duration.name}}</a> 
+                 ({{song_min_duration.duration}})</li>
         <li>Average song duration: {{avg_song_duration}}</li>
+    </ul>
+
+    <br>
+    <h2>Genre representation</h2>
+    <ul>
+        {% for genre_album in genre_albums %}
+            <li>
+                {{genre_album}}
+            </li>
+        {% endfor %}
     </ul>
 </main>
     

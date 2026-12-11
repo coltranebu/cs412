@@ -9,8 +9,11 @@ This is the "Log List" page, which displays every Log in the database.
 
 <main>
     <h1>Logs</h1>
-
-    <table>
+    <h3>Whenever an article is created, updated, or deleted, a log is created 
+        here.</h3>
+    <!-- Display logs -->
+    <table class="logs">
+        <!-- Headers -->
         <tr>
             <th>Editor</th>
             <th>Log Type</th>
@@ -19,11 +22,13 @@ This is the "Log List" page, which displays every Log in the database.
             <th>Summary</th>
             <th>Timestamp</th>
         </tr>
+        <!-- Iterate through each log and display -->
         {% for log in logs %}
             <tr>
                 <td>{{log.editor}}</td>
                 <td>{{log.crud}}</td>
                 <td>{{log.entry_type}}</td>
+                <!-- If possible, link to article -->
                 <td>
                     {% if log.person %}
                         <a href="{% url 'person' log.person.pk %}">
@@ -42,7 +47,9 @@ This is the "Log List" page, which displays every Log in the database.
                             {{log.song.name}}
                         </a>
                     {% else %}
-                        <div class="tooltip" title="Deleted entry">{{log.name}}</div>
+                        <div class="tooltip" title="Deleted entry">
+                            {{log.name}}
+                        </div>
                     {% endif %}
                 </td>
                 <td>{{log.summary}}</td>

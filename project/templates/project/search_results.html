@@ -12,22 +12,30 @@ This page displays search results.
         
         <h1>Entries matching '{{query}}'</h1>
         <br>
+        <!-- Band results -->
         {% if bands %}
             <h1>Bands:</h1>
             <div class="grid-container">
-                <!-- For loop iterating through every band and displaying it -->
+                <!-- For loop iterating through every band & displaying it -->
                 {% for band in bands %}
                     <div class="grid-item">
                         <!-- Display name -->
                         {% if band.name %}
-                            <a href="{% url 'band' band.pk %}">{{band.name}}</a>
+                            <a href="{% url 'band' band.pk %}">
+                                {{band.name}}
+                            </a>
                         {% endif %}
                         
                         <!-- Display image in the form of a link to album -->
                         {% if band.image %}
-                            <a href="{% url 'band' band.pk %}"><img src="{{band.image.url}}"></a>
+                            <a href="{% url 'band' band.pk %}">
+                                <img src="{{band.image.url}}">
+                            </a>
                         {% else %}
-                            <a href="{% url 'band' band.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
+                            <a href="{% url 'band' band.pk %}">
+                                <img 
+                                src="{% static 'project/img/missing.png' %}">
+                            </a>
                         {% endif %}
                         
                     </div>
@@ -35,22 +43,28 @@ This page displays search results.
             </div>            
         {% endif %}
 
+        <!-- People results -->
         {% if people %}
             <h1>People:</h1>
             <div class="grid-container">
-                <!-- For loop iterating through every person and displaying them -->
+                <!-- For loop iterating thru every person & displaying them -->
                 {% for person in people %}
                     <div class="grid-item">
                         <!-- Display name -->
                         {% if person.name %}
-                            <a href="{% url 'person' person.pk %}">{{person.name}}</a>
+                            <a href="{% url 'person' person.pk %}">
+                                {{person.name}}</a>
                         {% endif %}
                         
                         <!-- Display image in the form of a link to album -->
                         {% if person.image %}
-                            <a href="{% url 'person' person.pk %}"><img src="{{person.image.url}}"></a>
+                            <a href="{% url 'person' person.pk %}">
+                                <img src="{{person.image.url}}">
+                            </a>
                         {% else %}
-                            <a href="{% url 'person' person.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
+                            <a href="{% url 'person' person.pk %}">
+                                <img src="{% static 'project/img/missing.png' %}">
+                            </a>
                         {% endif %}
                         
                     </div>
@@ -58,26 +72,40 @@ This page displays search results.
             </div>
         {% endif %}
 
+        <!-- Album results -->
         {% if albums %}
             <h1>Albums:</h1>
             <div class="grid-container">
-                <!-- For loop iterating through every album and displaying it -->
+                <!-- For loop iterating through every album & displaying it -->
                 {% for album in albums %}
                     <div class="grid-item">
                         <!-- Display name -->
                         {% if album.band.name %}
-                            <a href="{% url 'band' album.band.pk %}">{{album.band.name}}</a> - <a href="{% url 'album' album.pk %}">{{album.name}}</a>
+                            <a href="{% url 'band' album.band.pk %}">
+                                {{album.band.name}}</a>
+                                 - 
+                                 <a href="{% url 'album' album.pk %}">
+                                    {{album.name}}</a>
                         {% elif album.solo_artist.name %}
-                            <a href="{% url 'person' album.solo_artist.pk %}">{{album.solo_artist.name}}</a> - <a href="{% url 'album' album.pk %}">{{album.name}}</a>
+                            <a href="{% url 'person' album.solo_artist.pk %}">
+                                {{album.solo_artist.name}}</a> 
+                                - 
+                                <a href="{% url 'album' album.pk %}">
+                                    {{album.name}}</a>
                         {% else %}
-                            <a href="{% url 'album' album.pk %}">{{album.name}}</a>
+                            <a href="{% url 'album' album.pk %}">
+                                {{album.name}}</a>
                         {% endif %}
                         
                         <!-- Display image in the form of a link to album -->
                         {% if album.cover %}
-                            <a href="{% url 'album' album.pk %}"><img src="{{album.cover.url}}"></a>
+                            <a href="{% url 'album' album.pk %}">
+                                <img src="{{album.cover.url}}">
+                            </a>
                         {% else %}
-                            <a href="{% url 'album' album.pk %}"><img src="{% static 'project/img/missing.png' %}"></a>
+                            <a href="{% url 'album' album.pk %}">
+                                <img src="{% static 'project/img/missing.png' %}">
+                            </a>
                         {% endif %}
                         
                     </div>

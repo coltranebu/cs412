@@ -8,6 +8,7 @@ This page allows the user to create an Album for a solo artist.
     {% block content %}
     
     <main>
+        <h1>New {{person.name}} album</h1>
         <!-- Form to create a Person Album -->
         <form action="{% url 'new_person_album' person.pk %}" method="POST" 
         enctype="multipart/form-data">

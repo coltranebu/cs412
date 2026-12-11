@@ -12,15 +12,24 @@ and stylesheet.
         <link rel="stylesheet" href="{% static 'project/style.css' %}">
     </head>
     <body>
+        <!-- Header with navigation links -->
         <header>
             <div id="header-container">
-                <h1 id="logo"><b><a href="{% url 'index' %}">WikaWika</a></b></h1>
-                <span>&nbsp;&nbsp;</span><a href="{% url 'album_list' %}">Albums</a>
-                <span>&nbsp;&nbsp;</span><a href="{% url 'band_list' %}">Bands</a>
-                <span>&nbsp;&nbsp;</span><a href="{% url 'person_list' %}">People</a>
-                <span>&nbsp;&nbsp;</span><a href="{% url 'search' %}">Search</a>
-                <span>&nbsp;&nbsp;</span><a href="{% url 'logs' %}">Logs</a>
-                <span>&nbsp;&nbsp;</span><a href="{% url 'statistics' %}">Statistics</a>
+                <h1 id="logo">
+                    <b><a href="{% url 'index' %}">WikaWika</a></b>
+                </h1>
+                <span>&nbsp;&nbsp;</span>
+                <a href="{% url 'album_list' %}">Albums</a>
+                <span>&nbsp;&nbsp;</span>
+                <a href="{% url 'band_list' %}">Bands</a>
+                <span>&nbsp;&nbsp;</span>
+                <a href="{% url 'person_list' %}">People</a>
+                <span>&nbsp;&nbsp;</span>
+                <a href="{% url 'search' %}">Search</a>
+                <span>&nbsp;&nbsp;</span>
+                <a href="{% url 'logs' %}">Logs</a>
+                <span>&nbsp;&nbsp;</span>
+                <a href="{% url 'statistics' %}">Statistics</a>
             </div>
         </header>
 
